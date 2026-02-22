@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Reservation System</title>
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+    <link rel="stylesheet" href="static/css/style.css">
+   <link rel="stylesheet" href="{{url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+ <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+
+    <style>
+
+     /* Responsive Navbar */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        transition:  all 0.5;
+        z-index: 1;
+        background-color:  rgba(123, 18, 18, 0.413);
+        padding: 10px;
+        border-radius: 10px ;
+        margin: 10px ;
+    }
+    .toggle{
+      display: block !important;
+    }
+    .toggle #hide{
+      display:  none;
+    }
+}
+
+
+      .toggle{
+            width: 40px;
+            display: none ;
+            color: white;
+      }
+      .toggle i{
+            color:  white;
+      }
+    </style>
+
+</head>
+<body>
+
+    <!-- ===== Navbar ===== -->
+    <nav class="navbar">
+        <div class="logo" data-aos="fade-right">Railway RRS</div>
+        <ul class="nav-links" id="navbar" data-aos="fade-up-left">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('book') }}">Book Ticket</a></li>
+            <li><a href="{{ url_for('pnr') }}">PNR Status</a></li>
+            <li><a href="{{ url_for('schedule') }}">Train Schedule</a></li>
+            <li><a href="{{ url_for('cancel_ticket') }}">Cancel Ticket</a></li>
+            <li><a href="{{ url_for('registor')}}">Login</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+        <div class="toggle">
+            <i class="ri-menu-line" id="show" onclick="show()"></i>
+        <i class="ri-subscript" id="hide" onclick="hide()"></i>
+        </div>
+    </nav>
+    
+    <!-- ===== Hero Section ===== -->
+    <header class="hero" data-aos="flip-down">
+        <h1>Railway Reservation System</h1>
+        <p>Fast, Secure & Reliable Train Ticket Booking</p>
+    </header>
+
+
+    <!-- main body of the book_ticket -->
+<div class="form-box">
+    <h2>Book Ticket</h2>
+    <form method="POST" action="/book">
+        <input type="text" name="train_no" placeholder="Train Number" required>
+        <input type="date" name="date" required>
+        <input type="number" name="seats" placeholder="Seats" required>
+        <button type="submit">Book Ticket</button>
+    </form>
+</div>
+
+
+    <!-- ===== Footer ===== -->
+    <footer>
+        <p>© 2025 Railway Reservation System | Designed for UI Demo</p>
+    </footer>
+
+
+    <script>
+
+      let a = document.getElementById('show');
+      let b = document.getElementById('hide');
+      let c = document.getElementById('navbar');
+
+      function show(){
+            a.style.display = 'none';
+            b.style.display = 'block';
+            c.style.display = 'block';
+            c.style.transition = '0.5'
+      }
+
+      function hide(){
+            a.style.display = 'block';
+            b.style.display = 'none';
+            c.style.display = 'none';
+            c.style.transition = '0.5'
+      }
+    </script>
+
+      <script>
+  AOS.init();
+</script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<!-- Latest compiled JavaScript -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</body>
+</html>
